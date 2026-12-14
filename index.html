@@ -134,7 +134,6 @@
       display: none;
     }
     .page-content.active { display: flex; }
-    /* HERO */
     .hero-page {
       align-items: flex-start;
       justify-content: center;
@@ -268,7 +267,6 @@
       letter-spacing: 1px;
       margin-top: 0.2rem;
     }
-    /* BUTTONS: plain text, same dark style */
     .download-section-main {
       display: flex;
       flex-wrap: wrap;
@@ -301,7 +299,6 @@
       box-shadow: 0 8px 25px rgba(10, 10, 15, 0.3);
       background: #1a1a2e;
     }
-    /* INTEGRATION SECTION */
     .integration-section-main {
       width: 100%;
       max-width: 900px;
@@ -451,7 +448,6 @@
       transition: color 0.2s ease;
     }
     .footer-text a:hover { color: #00D4FF; }
-    /* WALLET PAGE (complete detail) */
     .content-page {
       padding: 100px 0.5rem 1.5rem 0.5rem;
       flex-direction: column;
@@ -671,7 +667,6 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    /* DOCS */
     .token-grid {
       display: flex;
       flex-wrap: wrap;
@@ -760,7 +755,6 @@
       color: rgba(10, 10, 15, 0.6);
       text-transform: uppercase;
     }
-    /* Integration Detail Sections */
     .detail-section {
       margin-bottom: 1.5rem;
       border: 1px solid rgba(0, 0, 0, 0.06);
@@ -848,6 +842,13 @@
       font-size: 0.65rem;
       color: #78350f;
     }
+    .policy-text {
+      font-size: 0.75rem;
+      color: #495057;
+      line-height: 1.7;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
     @media (max-width: 768px) {
       .desktop-menu { display: none; }
       .mobile-menu-btn { display: block; }
@@ -869,12 +870,12 @@
       .integration-support { flex-direction: column; text-align: center; }
       .content-page { padding: 85px 0.3rem 1rem 0.3rem; }
       .main-tagline { padding: 1rem 0; margin-bottom: 0.5rem; }
-      .main-tagline h1 { 
-        font-size: clamp(1.2rem, 5vw, 1.8rem); 
+      .main-tagline h1 {
+        font-size: clamp(1.2rem, 5vw, 1.8rem);
         white-space: nowrap;
       }
-      .main-tagline p { 
-        font-size: clamp(0.55rem, 2.5vw, 0.75rem); 
+      .main-tagline p {
+        font-size: clamp(0.55rem, 2.5vw, 0.75rem);
         white-space: nowrap;
       }
       .wallet-security-container { padding: 1rem; margin: 0 0.5rem; }
@@ -943,13 +944,11 @@
           <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Possibilities</div></div>
         </div>
 
-        <!-- Buttons -->
         <div class="download-section-main">
           <a href="https://docs.google.com/uc?export=download&id=1rJyhbXrsMDTvBsXRkul4Oq8KkEkRYW6_" class="download-btn">Fixorium Wallet</a>
           <a href="https://docs.google.com/uc?export=download&id=1rTOh-2_QoONF67JZLTXSYdljXREtfneT" class="download-btn">Fixorium Exchange</a>
         </div>
 
-        <!-- Developer Integration -->
         <div class="integration-section-main">
           <div class="integration-header" id="integrationToggle">
             <span class="icon">🔌</span>
@@ -962,7 +961,6 @@
               INTEGRATE FIXORIUM WALLET INTO YOUR APPLICATION
             </div>
 
-            <!-- HOW IT WORKS -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="howitworks">
                 <span> HOW IT WORKS</span>
@@ -979,13 +977,12 @@
 6. YOUR APP RECEIVES SIGNED TRANSACTION VIA POSTMESSAGE</pre>
                 </div>
                 <div class="note-highlight">
-                  <strong>💡 TWO-STEP FLOW:</strong> Connection first, then transaction signing. 
+                  <strong>💡 TWO-STEP FLOW:</strong> Connection first, then transaction signing.
                   The wallet must be connected before signing transactions.
                 </div>
               </div>
             </div>
 
-            <!-- CONNECTION FLOW -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="connection">
                 <span> STEP 1: CONNECT WALLET</span>
@@ -997,7 +994,7 @@
                   <pre>class FixoriumWalletConnector {
   async connect() {
     const requestId = 'conn_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-    
+
     const params = new URLSearchParams();
     params.append('requestId', requestId);
     params.append('appName', 'YOUR APP NAME');
@@ -1006,18 +1003,15 @@
     params.append('action', 'connect');
 
     const url = 'https://wallet.fixorium.com.pk/approve?' + params.toString();
-    
-    // Open popup
+
     this.popup = window.open(url, 'FixoriumWallet', 'width=420,height=750');
-    
-    // Listen for response
+
     window.addEventListener('message', (event) => {
       if (event.origin !== 'https://wallet.fixorium.com.pk') return;
-      
+
       const data = JSON.parse(event.data);
       if (data.type === 'CONNECTION_APPROVED') {
         console.log('✅ Connected:', data.payload.publicKey);
-        // Save connection status
         localStorage.setItem('fixorium_connection', JSON.stringify({
           publicKey: data.payload.publicKey,
           connected: true
@@ -1043,13 +1037,12 @@
                 </div>
 
                 <div class="note-highlight">
-                  <strong>📌 CONNECTION RESPONSE:</strong> The wallet sends <code>CONNECTION_APPROVED</code> 
+                  <strong>📌 CONNECTION RESPONSE:</strong> The wallet sends <code>CONNECTION_APPROVED</code>
                   with <code>payload.publicKey</code> via postMessage.
                 </div>
               </div>
             </div>
 
-            <!-- TRANSACTION FLOW -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="transaction">
                 <span> STEP 2: SIGN TRANSACTION</span>
@@ -1059,7 +1052,6 @@
                 <p><strong>JAVASCRIPT:</strong></p>
                 <div class="example-box">
                   <pre>async function signTransaction(transactionData) {
-  // Check if wallet is connected
   const connection = localStorage.getItem('fixorium_connection');
   if (!connection) {
     console.error('Wallet not connected. Please connect first.');
@@ -1067,27 +1059,24 @@
   }
 
   const requestId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-  
+
   const params = new URLSearchParams();
   params.append('requestId', requestId);
   params.append('appName', 'YOUR APP NAME');
   params.append('appUrl', window.location.origin);
   params.append('callbackUrl', window.location.origin + '/callback');
   params.append('action', 'sign');
-  
-  // Include transaction data (base64 encoded)
+
   const txBase64 = btoa(JSON.stringify(transactionData));
   params.append('transaction', txBase64);
 
   const url = 'https://wallet.fixorium.com.pk/approve?' + params.toString();
-  
-  // Open popup
+
   this.popup = window.open(url, 'FixoriumWallet', 'width=420,height=750');
-  
-  // Listen for response
+
   window.addEventListener('message', (event) => {
     if (event.origin !== 'https://wallet.fixorium.com.pk') return;
-    
+
     const data = JSON.parse(event.data);
     if (data.type === 'TRANSACTION_RESULT') {
       if (data.payload.success) {
@@ -1119,13 +1108,12 @@
                 </div>
 
                 <div class="note-highlight">
-                  <strong>📌 TRANSACTION RESPONSE:</strong> The wallet sends <code>TRANSACTION_RESULT</code> 
+                  <strong>📌 TRANSACTION RESPONSE:</strong> The wallet sends <code>TRANSACTION_RESULT</code>
                   with <code>payload.signature</code> and <code>payload.success</code> via postMessage.
                 </div>
               </div>
             </div>
 
-            <!-- REQUEST TYPES -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="types">
                 <span> REQUEST TYPES</span>
@@ -1165,7 +1153,6 @@
               </div>
             </div>
 
-            <!-- POSTMESSAGE COMMUNICATION -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="postmessage">
                 <span> POSTMESSAGE COMMUNICATION</span>
@@ -1174,52 +1161,43 @@
               <div class="detail-section-body" id="section-postmessage">
                 <p><strong>LISTEN FOR WALLET RESPONSES:</strong></p>
                 <div class="example-box">
-                  <pre>// Add this to your app to listen for wallet responses
-window.addEventListener('message', function(event) {
-  // Only accept messages from Fixorium Wallet
+                  <pre>window.addEventListener('message', function(event) {
   if (event.origin !== 'https://wallet.fixorium.com.pk') return;
-  
+
   try {
     const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-    
-    // CONNECTION APPROVED
+
     if (data.type === 'CONNECTION_APPROVED') {
       console.log('✅ Wallet connected:', data.payload.publicKey);
-      // Save connection and update UI
       localStorage.setItem('fixorium_connection', JSON.stringify({
         publicKey: data.payload.publicKey,
         connected: true
       }));
     }
-    
-    // TRANSACTION RESULT
+
     if (data.type === 'TRANSACTION_RESULT') {
       if (data.payload.success) {
         console.log('✅ Transaction signed:', data.payload.signature);
-        // Handle successful transaction
       } else {
         console.log('❌ Transaction rejected');
       }
     }
-    
-    // CONNECTION REJECTED
+
     if (data.type === 'CONNECTION_REJECTED') {
       console.log('❌ Connection rejected by user');
     }
   } catch (error) {
-    // Not a wallet message - ignore
   }
 });</pre>
                 </div>
 
                 <div class="note-highlight">
-                  <strong>💡 TIP:</strong> Use postMessage for real-time communication without page redirects. 
+                  <strong>💡 TIP:</strong> Use postMessage for real-time communication without page redirects.
                   The wallet sends messages to <code>window.opener</code> when in popup mode.
                 </div>
               </div>
             </div>
 
-            <!-- FULL EXAMPLE -->
             <div class="detail-section">
               <div class="detail-section-header" data-section="fullexample">
                 <span> COMPLETE EXAMPLE</span>
@@ -1234,14 +1212,13 @@ function FixoriumWalletConnect() {
   const [isConnected, setIsConnected] = useState(false);
   const [publicKey, setPublicKey] = useState(null);
 
-  // Listen for wallet responses
   useEffect(() => {
     const handler = (event) => {
       if (event.origin !== 'https://wallet.fixorium.com.pk') return;
-      
+
       try {
         const data = JSON.parse(event.data);
-        
+
         if (data.type === 'CONNECTION_APPROVED') {
           setPublicKey(data.payload.publicKey);
           setIsConnected(true);
@@ -1250,24 +1227,22 @@ function FixoriumWalletConnect() {
             connected: true
           }));
         }
-        
+
         if (data.type === 'CONNECTION_REJECTED') {
           console.log('Connection rejected');
         }
-        
+
         if (data.type === 'TRANSACTION_RESULT') {
           if (data.payload.success) {
             console.log('✅ Transaction signed!', data.payload.signature);
           }
         }
       } catch (e) {
-        // Ignore
       }
     };
-    
+
     window.addEventListener('message', handler);
-    
-    // Check for existing connection
+
     const stored = localStorage.getItem('fixorium_connection');
     if (stored) {
       const data = JSON.parse(stored);
@@ -1276,7 +1251,7 @@ function FixoriumWalletConnect() {
         setIsConnected(true);
       }
     }
-    
+
     return () => window.removeEventListener('message', handler);
   }, []);
 
@@ -1288,7 +1263,7 @@ function FixoriumWalletConnect() {
     params.append('appUrl', window.location.origin);
     params.append('callbackUrl', window.location.origin + '/callback');
     params.append('action', 'connect');
-    
+
     window.open(
       'https://wallet.fixorium.com.pk/approve?' + params.toString(),
       'FixoriumWallet',
@@ -1301,7 +1276,7 @@ function FixoriumWalletConnect() {
       alert('Please connect wallet first');
       return;
     }
-    
+
     const requestId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
     const txBase64 = btoa(JSON.stringify(txData));
     const params = new URLSearchParams();
@@ -1311,7 +1286,7 @@ function FixoriumWalletConnect() {
     params.append('callbackUrl', window.location.origin + '/callback');
     params.append('action', 'sign');
     params.append('transaction', txBase64);
-    
+
     window.open(
       'https://wallet.fixorium.com.pk/approve?' + params.toString(),
       'FixoriumWallet',
@@ -1338,7 +1313,6 @@ function FixoriumWalletConnect() {
               </div>
             </div>
 
-            <!-- BLOCKCHAINS SUPPORTED -->
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.5rem 0;">
               <span style="border:1px solid rgba(0,0,0,0.06);padding:0.2rem 0.6rem;border-radius:12px;font-size:0.6rem;color:rgba(10,10,15,0.7);">Solana</span>
               <span style="border:1px solid rgba(0,0,0,0.06);padding:0.2rem 0.6rem;border-radius:12px;font-size:0.6rem;color:rgba(10,10,15,0.7);">Ethereum</span>
@@ -1427,10 +1401,56 @@ function FixoriumWalletConnect() {
         <div class="badge-container"><span class="badge">FIXERCOIN</span><span class="badge">LOCKER</span><span class="badge">PINGX</span><span class="badge">FXM</span></div>
       </div>
     </div>
+
+    <!-- SECURITY POLICY PAGE -->
+    <div id="security-policy-page" class="page-content content-page">
+      <div class="content-full">
+        <div class="wallet-security-container">
+          <span class="badge-top">🛡️ SECURITY</span>
+          <h1>SECURITY POLICY</h1>
+          <p class="subtitle">MAX DEX — VULNERABILITY DISCLOSURE</p>
+
+          <h3 class="section-title">📬 REPORTING A VULNERABILITY</h3>
+          <p class="policy-text">
+            If you find a security vulnerability in the MAX DEX program
+            (<code>G1A5GRXGzLNnfRB7M3XggYdUoFJqFQ81c1tanwqW5zRU</code> on Solana devnet),
+            please report it to:
+          </p>
+          <div class="code-block">
+            <span class="hl">fixoriumdev@gmail.com</span>
+          </div>
+
+          <h3 class="section-title">📋 WHAT TO INCLUDE</h3>
+          <ul class="checklist">
+            <li><span class="check">•</span> AFFECTED PROGRAM ID AND INSTRUCTION</li>
+            <li><span class="check">•</span> STEPS TO REPRODUCE</li>
+            <li><span class="check">•</span> POTENTIAL IMPACT</li>
+          </ul>
+
+          <h3 class="section-title">⏱️ WHAT HAPPENS NEXT</h3>
+          <p class="policy-text">
+            We aim to acknowledge reports within 3 business days and provide an initial
+            assessment within 10 business days.
+          </p>
+
+          <h3 class="section-title">🎯 SCOPE</h3>
+          <p class="policy-text">
+            In scope: the MAX DEX program on Solana devnet.
+            Out of scope: social engineering, denial of service, third-party services.
+          </p>
+
+          <div class="center-text" style="margin-top:1.5rem;">
+            <span class="badge-center">🔒 RESPONSIBLE DISCLOSURE</span>
+            <p>THANK YOU FOR HELPING KEEP MAX SECURE.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
-    const pages = ['home', 'wallet', 'docs'];
+    const pages = ['home', 'wallet', 'docs', 'security-policy'];
 
     function showPage(pageId) {
       pages.forEach(p => {
@@ -1482,7 +1502,6 @@ function FixoriumWalletConnect() {
       mobileDropdown.classList.remove('open');
     });
 
-    // Toggle integration detail
     const toggle = document.getElementById('integrationToggle');
     const detail = document.getElementById('integrationDetail');
     const chevron = document.getElementById('chevronIcon');
@@ -1496,7 +1515,6 @@ function FixoriumWalletConnect() {
       });
     }
 
-    // Toggle detail sections
     document.querySelectorAll('.detail-section-header').forEach(header => {
       header.addEventListener('click', function() {
         const sectionId = this.getAttribute('data-section');
@@ -1509,7 +1527,16 @@ function FixoriumWalletConnect() {
       });
     });
 
-    showPage('home');
+    // Handle /security-policy path on load
+    if (window.location.pathname === '/security-policy') {
+      pages.forEach(p => {
+        const el = document.getElementById(`${p}-page`);
+        if (el) el.classList.remove('active');
+      });
+      document.getElementById('security-policy-page').classList.add('active');
+    } else {
+      showPage('home');
+    }
   </script>
 </body>
 </html>
